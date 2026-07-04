@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titan — Fine Watches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0C0E;
+    --bg-soft: #16181B;
+    --panel: #1D2024;
+    --ink: #EDEAE3;
+    --ink-dim: #8B8E93;
+    --steel: #4A525C;
+    --gold: #C6A15B;
+    --gold-bright: #E4C588;
+    --line: rgba(237,234,227,0.09);
+    --radius: 4px;
+  }
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background: var(--bg); color: var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,.display{ font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacing: 0.01em; }
+  .mono{ font-family:'Space Mono', monospace; letter-spacing: 0.03em; }
+  a{ color:inherit; } button{ font-family:inherit; cursor:pointer; }
+
+  header{ position:sticky; top:0; z-index:40; display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 40px; background: rgba(11,12,14,0.9); backdrop-filter: blur(10px); border-bottom:1px solid var(--line); }
+  .logo{ display:flex; align-items:center; gap:12px; font-size:1.5rem; letter-spacing:0.04em; }
+  .logo .dot{ width:8px; height:8px; border-radius:50%; background: var(--gold); }
+  nav.mono{ display:flex; gap:32px; font-size:0.72rem; text-transform:uppercase; color: var(--ink-dim); }
+  nav.mono a:hover{ color: var(--gold-bright); }
+  .cart-btn{ display:flex; align-items:center; gap:8px; background:transparent; border:1px solid var(--steel); color: var(--ink);
+    padding: 9px 18px; border-radius: 999px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; transition: border-color .15s ease; }
+  .cart-btn:hover{ border-color: var(--gold); }
+  .cart-count{ background: var(--gold); color:#0B0C0E; font-weight:700; font-size:0.68rem; padding:1px 7px; border-radius:999px; }
+
+  .hero{ padding: 100px 40px 80px; max-width: 1200px; margin:0 auto; display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items:center; }
+  .hero .eyebrow{ color: var(--gold); font-size:0.72rem; text-transform:uppercase; letter-spacing: 0.15em; margin-bottom:18px; display:block; }
+  .hero h1{ font-size: clamp(2.6rem, 4.8vw, 4.2rem); line-height: 1.05; margin: 0 0 22px; font-style: italic; }
+  .hero p{ color: var(--ink-dim); max-width: 440px; line-height:1.7; margin-bottom: 30px; font-size:0.98rem; }
+  .hero-cta{ display:inline-flex; align-items:center; gap:10px; background:none; border:1px solid var(--gold);
+    color: var(--gold-bright); padding:13px 28px; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; }
+  .hero-cta:hover{ background: var(--gold); color:#0B0C0E; }
+  .hero-art{ position:relative; height:380px; border-radius: var(--radius); background: radial-gradient(circle at 50% 40%, #23262b, #0B0C0E 75%);
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .hero-art svg{ width: 62%; height:62%; }
+
+  .section{ max-width:1200px; margin:0 auto; padding: 20px 40px 100px; }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom: 36px; border-bottom:1px solid var(--line); padding-bottom: 18px; }
+  .section-head h2{ font-size:1.9rem; margin:0; }
+  .section-head span{ color: var(--ink-dim); font-size:0.75rem; }
+
+  .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+  .card{ background: var(--bg-soft); border:1px solid var(--line); border-radius: var(--radius); padding:20px;
+    display:flex; flex-direction:column; transition: transform .2s ease, border-color .2s ease; }
+  .card:hover{ transform: translateY(-4px); border-color: var(--gold); }
+  .card-art{ height:170px; border-radius: var(--radius); margin-bottom:18px; background: radial-gradient(circle at 50% 45%, #23262b, #16181B 80%);
+    display:flex; align-items:center; justify-content:center; }
+  .card-art svg{ width:52%; height:52%; }
+  .card h3{ font-size:1.2rem; margin:0 0 3px; font-style: italic; }
+  .card .spec{ color: var(--ink-dim); font-size:0.7rem; margin-bottom:14px; }
+  .card-foot{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .price{ color: var(--gold-bright); font-weight:700; font-size:0.95rem; }
+  .add-btn{ background:transparent; border:1px solid var(--steel); color: var(--ink); padding:8px 16px; border-radius:2px;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; transition: background .15s ease, border-color .15s ease; }
+  .add-btn:hover{ background: var(--gold); border-color: var(--gold); color:#0B0C0E; }
+  .add-btn.added{ background: var(--gold-bright); border-color: var(--gold-bright); color:#0B0C0E; }
+
+  .overlay{ position:fixed; inset:0; background: rgba(0,0,0,0.6); opacity:0; pointer-events:none; transition: opacity .2s ease; z-index:50; }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{ position:fixed; top:0; right:0; height:100%; width: min(420px, 92vw); background: var(--bg-soft); border-left:1px solid var(--line);
+    transform: translateX(100%); transition: transform .25s ease; z-index:51; display:flex; flex-direction:column; }
+  .drawer.open{ transform: translateX(0); }
+  .drawer-head{ padding:24px 26px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  .drawer-head h3{ margin:0; font-size:1.4rem; }
+  .close-btn{ background:none; border:none; color: var(--ink-dim); font-size:1.5rem; line-height:1; }
+  .drawer-items{ flex:1; overflow-y:auto; padding:20px 26px; display:flex; flex-direction:column; gap:18px; }
+  .empty-state{ color: var(--ink-dim); text-align:center; margin-top:70px; font-size:0.88rem; }
+  .line-item{ display:flex; gap:14px; align-items:center; }
+  .line-thumb{ width:56px; height:56px; border-radius:4px; background: var(--panel); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .line-thumb svg{ width:60%; height:60%; }
+  .line-info{ flex:1; min-width:0; }
+  .line-info h4{ margin:0 0 4px; font-size:0.95rem; font-weight:500; font-style: italic; }
+  .qty-row{ display:flex; align-items:center; gap:8px; color: var(--ink-dim); font-size:0.78rem; flex-wrap:wrap; }
+  .qty-btn{ background: var(--panel); border:1px solid var(--line); color: var(--ink); width:22px; height:22px; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:0.78rem; }
+  .remove-btn{ background:none; border:none; color: var(--ink-dim); font-size:0.74rem; text-decoration:underline; margin-left:auto; }
+  .drawer-foot{ padding:22px 26px 28px; border-top:1px solid var(--line); }
+  .subtotal-row{ display:flex; justify-content:space-between; margin-bottom:18px; font-size:1rem; }
+  .checkout-btn{ width:100%; background: var(--gold); color:#0B0C0E; font-weight:700; padding:15px; border:none; border-radius:2px;
+    font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
+  .checkout-btn:disabled{ opacity:0.35; cursor:not-allowed; }
+
+  .modal-overlay{ position:fixed; inset:0; background: rgba(0,0,0,0.65); display:none; align-items:center; justify-content:center; z-index:60; padding:20px; }
+  .modal-overlay.open{ display:flex; }
+  .modal{ background: var(--bg-soft); border:1px solid var(--line); border-radius: var(--radius); width:100%; max-width:440px; padding: 34px 30px; }
+  .modal h3{ margin-top:0; font-size:1.6rem; }
+  .modal label{ display:block; font-size:0.7rem; color: var(--ink-dim); margin:16px 0 7px; text-transform:uppercase; letter-spacing:0.06em; }
+  .modal input{ width:100%; background: var(--panel); border:1px solid var(--line); color: var(--ink); padding:12px 13px; border-radius:2px; font-size:0.92rem; font-family:inherit; }
+  .modal input:focus{ outline:1px solid var(--gold); outline-offset:1px; }
+  .modal-actions{ display:flex; gap:10px; margin-top:26px; }
+  .btn-secondary{ flex:1; background:none; border:1px solid var(--steel); color: var(--ink); padding:13px; border-radius:2px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .btn-primary{ flex:1; background: var(--gold); border:none; color:#0B0C0E; font-weight:700; padding:13px; border-radius:2px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .success{ text-align:center; padding:10px 0; }
+  .success .icon{ width:56px; height:56px; margin:0 auto 16px; }
+
+  footer{ text-align:center; padding:34px; color: var(--ink-dim); font-size:0.75rem; border-top:1px solid var(--line); }
+
+  @media (max-width: 780px){
+    .hero{ grid-template-columns:1fr; padding-top:70px; }
+    .hero-art{ order:-1; height:240px; }
+    nav.mono{ display:none; }
+  }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo display"><span class="dot"></span>Titan</div>
+  <nav class="mono">
+    <a href="#shop">Collection</a>
+    <a href="#craft">Craftsmanship</a>
+    <a href="#service">Service</a>
+  </nav>
+  <button class="cart-btn" id="cartToggle">Bag <span class="cart-count mono" id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow mono">Swiss movements, cased by hand</span>
+    <h1>Time, kept properly.</h1>
+    <p>Every piece in the collection carries a mechanical movement, a sapphire crystal, and a five-year warranty. No batteries, no shortcuts — just a mechanism built to outlive its owner.</p>
+    <button class="hero-cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">View the collection</button>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="72" stroke="#C6A15B" stroke-width="2.5"/>
+      <circle cx="100" cy="100" r="60" stroke="#4A525C" stroke-width="1"/>
+      <line x1="100" y1="100" x2="100" y2="55" stroke="#EDEAE3" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="100" y1="100" x2="130" y2="110" stroke="#EDEAE3" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="4" fill="#C6A15B"/>
+      <line x1="100" y1="28" x2="100" y2="20" stroke="#C6A15B" stroke-width="2"/>
+      <line x1="172" y1="100" x2="180" y2="100" stroke="#C6A15B" stroke-width="2"/>
+      <line x1="100" y1="172" x2="100" y2="180" stroke="#C6A15B" stroke-width="2"/>
+      <line x1="28" y1="100" x2="20" y2="100" stroke="#C6A15B" stroke-width="2"/>
+      <rect x="90" y="10" width="20" height="14" rx="2" fill="#16181B" stroke="#4A525C"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <h2>The collection</h2>
+    <span class="mono">12 pieces</span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<footer>Titan — a demo storefront. Adapt the catalog, styling, or checkout however you like.</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Your bag</h3><button class="close-btn" id="closeDrawer">&times;</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span class="mono" id="subtotal">$0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+  const watchSVG = `<svg viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="34" stroke="#C6A15B" stroke-width="1.6"/>
+    <circle cx="50" cy="50" r="28" stroke="#4A525C" stroke-width="0.8"/>
+    <line x1="50" y1="50" x2="50" y2="28" stroke="#EDEAE3" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="50" y1="50" x2="65" y2="55" stroke="#EDEAE3" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="2" fill="#C6A15B"/>
+    <rect x="44" y="10" width="12" height="8" rx="1.5" fill="#16181B" stroke="#4A525C" stroke-width="0.8"/>
+  </svg>`;
+
+  const products = [
+    { id: 1, name: "The Titan 40", spec: "41mm · Automatic · 100m WR", price: 890 },
+    { id: 2, name: "Voyager Chronograph", spec: "42mm · Chrono · Sapphire", price: 1450 },
+    { id: 3, name: "Field Watch No.3", spec: "38mm · Manual wind · Canvas strap", price: 620 },
+    { id: 4, name: "Deep Sea Diver", spec: "44mm · Automatic · 300m WR", price: 1180 },
+    { id: 5, name: "Dress Line — Onyx", spec: "36mm · Quartz precision · Leather", price: 540 },
+    { id: 6, name: "GMT Traveler", spec: "40mm · Dual time · Ceramic bezel", price: 1620 },
+    { id: 7, name: "Heritage 1962", spec: "39mm · Automatic · Steel bracelet", price: 980 },
+    { id: 8, name: "Pilot's Chrono", spec: "43mm · Chrono · Anti-glare", price: 1340 },
+    { id: 9, name: "Minimalist Slate", spec: "37mm · Quartz · Mesh band", price: 410 },
+    { id: 10, name: "Skeleton Automatic", spec: "41mm · Open dial · Exhibition back", price: 1750 },
+    { id: 11, name: "Explorer Titanium", spec: "42mm · Automatic · Titanium case", price: 1290 },
+    { id: 12, name: "Classic Reserve", spec: "40mm · Power reserve indicator", price: 1050 },
+  ];
+
+  let cart = {};
+
+  function money(n){ return '$' + n.toLocaleString(); }
+
+  function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = products.map(p => `
+      <div class="card">
+        <div class="card-art">${watchSVG}</div>
+        <h3>${p.name}</h3>
+        <div class="spec mono">${p.spec}</div>
+        <div class="card-foot">
+          <span class="price mono">${money(p.price)}</span>
+          <button class="add-btn" onclick="addToCart(${p.id}, this)">Add to bag</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id, btn){
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    if(btn){
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(() => { btn.textContent = 'Add to bag'; btn.classList.remove('added'); }, 900);
+    }
+    openDrawer();
+  }
+
+  function changeQty(id, delta){
+    cart[id] = (cart[id] || 0) + delta;
+    if(cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+
+  function removeItem(id){ delete cart[id]; renderCart(); }
+
+  function renderCart(){
+    const ids = Object.keys(cart);
+    const drawerItems = document.getElementById('drawerItems');
+    const totalCount = ids.reduce((sum, id) => sum + cart[id], 0);
+    document.getElementById('cartCount').textContent = totalCount;
+
+    if(ids.length === 0){
+      drawerItems.innerHTML = `<div class="empty-state">Your bag is empty.<br>Find something worth keeping time with.</div>`;
+      document.getElementById('subtotal').textContent = money(0);
+      document.getElementById('checkoutBtn').disabled = true;
+      return;
+    }
+
+    let subtotal = 0;
+    drawerItems.innerHTML = ids.map(id => {
+      const p = products.find(p => p.id == id);
+      const qty = cart[id];
+      subtotal += p.price * qty;
+      return `
+        <div class="line-item">
+          <div class="line-thumb">${watchSVG}</div>
+          <div class="line-info">
+            <h4>${p.name}</h4>
+            <div class="qty-row">
+              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+              <span class="mono">${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+              <span class="mono">${money(p.price * qty)}</span>
+              <button class="remove-btn" onclick="removeItem(${p.id})">remove</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('subtotal').textContent = money(subtotal);
+    document.getElementById('checkoutBtn').disabled = false;
+  }
+
+  function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+  function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+
+  document.getElementById('cartToggle').onclick = openDrawer;
+  document.getElementById('closeDrawer').onclick = closeDrawer;
+  document.getElementById('overlay').onclick = closeDrawer;
+
+  function openCheckout(){
+    const modal = document.getElementById('checkoutModal');
+    const content = document.getElementById('modalContent');
+    content.innerHTML = `
+      <h3 class="display">Checkout</h3>
+      <label>Full name</label>
+      <input type="text" id="ckName" placeholder="Alex Whitfield">
+      <label>Shipping address</label>
+      <input type="text" id="ckAddress" placeholder="14 Harbour Row, Suite 2">
+      <label>Email</label>
+      <input type="email" id="ckEmail" placeholder="you@example.com">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeCheckout()">Cancel</button>
+        <button class="btn-primary" onclick="placeOrder()">Place order</button>
+      </div>
+    `;
+    modal.classList.add('open');
+  }
+
+  function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('open'); }
+
+  function placeOrder(){
+    const name = document.getElementById('ckName').value.trim();
+    if(!name){
+      document.getElementById('ckName').style.outline = '1px solid #C6A15B';
+      return;
+    }
+    const content = document.getElementById('modalContent');
+    content.innerHTML = `
+      <div class="success">
+        <div class="icon">${watchSVG}</div>
+        <h3 class="display">Order placed, ${name.split(' ')[0]}.</h3>
+        <p style="color:var(--ink-dim); font-size:0.9rem;">Your piece is being inspected and cased for travel. It ships within 3 business days.</p>
+        <button class="btn-primary" style="width:100%; margin-top:12px;" onclick="finishOrder()">Done</button>
+      </div>
+    `;
+  }
+
+  function finishOrder(){
+    cart = {};
+    renderCart();
+    closeCheckout();
+    closeDrawer();
+  }
+
+  document.getElementById('checkoutBtn').onclick = openCheckout;
+
+  renderProducts();
+  renderCart();
+</script>
+
+</body>
+</html>
